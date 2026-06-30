@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Buku Online - NadeaPermataSariNasution</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">TokoBuku</div>
+    <ul class="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li>
+        <button class="btn-keranjang" onclick="bukaKeranjang()">
+          🛒 Keranjang <span id="jumlah-keranjang">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <h1>Selamat Datang di <span>TokoBuku</span></h1>
+    <p>Temukan buku favoritmu dengan harga terjangkau dan pengiriman cepat ke seluruh Indonesia.</p>
+    <a href="#produk" class="btn">Lihat Produk</a>
+  </section>
+
+  <!-- PRODUK -->
+  <section id="produk" class="produk">
+    <h2>Produk Kami</h2>
+    <p class="sub">Koleksi buku pilihan terbaik untuk kamu</p>
+    <div class="produk-grid">
+
+      <div class="card">
+        <div class="card-img">📘</div>
+        <h3>Belajar HTML & CSS</h3>
+        <p>Panduan lengkap untuk pemula belajar web.</p>
+        <span class="harga">Rp 85.000</span>
+        <button class="btn-beli" onclick="tambahKeranjang('Belajar HTML & CSS', 85000)">+ Keranjang</button>
+      </div>
+
+      <div class="card">
+        <div class="card-img">📗</div>
+        <h3>Python untuk Pemula</h3>
+        <p>Belajar pemrograman Python dari nol.</p>
+        <span class="harga">Rp 90.000</span>
+        <button class="btn-beli" onclick="tambahKeranjang('Python untuk Pemula', 90000)">+ Keranjang</button>
+      </div>
+
+      <div class="card">
+        <div class="card-img">📙</div>
+        <h3>Desain UI/UX Dasar</h3>
+        <p>Memahami prinsip desain antarmuka modern.</p>
+        <span class="harga">Rp 75.000</span>
+        <button class="btn-beli" onclick="tambahKeranjang('Desain UI/UX Dasar', 75000)">+ Keranjang</button>
+      </div>
+
+      <div class="card">
+        <div class="card-img">📕</div>
+        <h3>Basis Data MySQL</h3>
+        <p>Belajar database dari dasar hingga mahir.</p>
+        <span class="harga">Rp 80.000</span>
+        <button class="btn-beli" onclick="tambahKeranjang('Basis Data MySQL', 80000)">+ Keranjang</button>
+      </div>
+
+      <div class="card">
+        <div class="card-img">📘</div>
+        <h3>Sebutir Debu di Sepatumu</h3>
+        <p>Yang kecil sering meninggalkan jejak terbesar.</p>
+        <span class="harga">Rp 90.000</span>
+        <button class="btn-beli" onclick="tambahKeranjang('Belajar HTML & CSS', 85000)">+ Keranjang</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="tentang">
+    <h2>Tentang Kami</h2>
+    <p>
+      <strong>TokoBuku</strong> adalah toko buku online yang menyediakan berbagai buku
+      berkualitas. Kami hadir untuk membantu
+      para pelajar dan mahasiswa mendapatkan referensi belajar terbaik dengan
+      harga yang terjangkau.
+    </p>
+    <div class="info-box">
+      <div class="info-item">
+        <span class="icon">📦</span>
+        <strong>Pengiriman Cepat</strong>
+        <p>Dikirim ke seluruh Indonesia</p>
+      </div>
+      <div class="info-item">
+        <span class="icon">💳</span>
+        <strong>Pembayaran Mudah</strong>
+        <p>DANA, GoPay, QRIS</p>
+      </div>
+      <div class="info-item">
+        <span class="icon">⭐</span>
+        <strong>Kualitas Terjamin</strong>
+        <p>Buku original bergaransi</p>
+      </div>
+    </div>
+    <div class="developer">
+      <p>Dibuat oleh: <strong>NadeaPermataSariNasution</strong></p>
+      <p>NPM: <strong>243510042</strong></p>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="kontak">
+    <h2>Kontak Kami</h2>
+    <p class="sub">Ada pertanyaan? Hubungi kami!</p>
+    <div class="kontak-wrap">
+      <div class="kontak-info">
+        <p>📍 Universitas Islam Riau, Pekanbaru</p>
+        <p>📧 nadea@sastraawam.com</p>
+        <p>📱 +62 859-7440-1169</p>
+        <p>🕐 Senin–Jumat, 08.00–17.00 WIB</p>
+      </div>
+      <form class="form" id="myForm">
+        <input type="text" placeholder="Nama kamu" required />
+        <input type="email" placeholder="Email kamu" required />
+        <textarea rows="4" placeholder="Pesan kamu..." required></textarea>
+        <button type="submit" class="btn">Kirim Pesan</button>
+        <p class="sukses" id="sukses">✅ Pesan berhasil dikirim!</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 TokoBuku — NadeaPermataSariNasution | NPM: 243510042</p>
+  </footer>
+
+  <!-- MODAL KERANJANG -->
+  <div class="overlay" id="overlay" onclick="tutupSemua()"></div>
+
+  <div class="modal" id="modal-keranjang">
+    <h3>🛒 Keranjang Belanja</h3>
+    <div id="isi-keranjang"></div>
+    <div class="total-box">
+      <strong>Total: <span id="total-harga">Rp 0</span></strong>
+    </div>
+    <button class="btn" onclick="bukaBayar()">Bayar Sekarang</button>
+    <button class="btn-batal" onclick="tutupSemua()">Tutup</button>
+  </div>
+
+  <!-- MODAL PEMBAYARAN -->
+  <div class="modal" id="modal-bayar">
+    <h3>💳 Pilih Pembayaran</h3>
+    <p class="total-bayar">Total: <strong id="total-bayar">Rp 0</strong></p>
+    <div class="metode-grid">
+
+      <div class="metode" onclick="pilihMetode('DANA')">
+        <span class="metode-icon"></span>
+        <strong>DANA</strong>
+        <small>Transfer via DANA</small>
+      </div>
+
+      <div class="metode" onclick="pilihMetode('GoPay')">
+        <span class="metode-icon"></span>
+        <strong>GoPay</strong>
+        <small>Transfer via GoPay</small>
+      </div>
+
+      <div class="metode" onclick="pilihMetode('QRIS')">
+        <span class="metode-icon"></span>
+        <strong>QRIS</strong>
+        <small>Scan kode QR</small>
+      </div>
+
+    </div>
+    <button class="btn-batal" onclick="kembaliKeranjang()">← Kembali</button>
+  </div>
+
+  <!-- MODAL SUKSES -->
+  <div class="modal" id="modal-sukses">
+    <div class="sukses-icon">✅</div>
+    <h3>Pembayaran Berhasil!</h3>
+    <p id="pesan-sukses"></p>
+    <button class="btn" onclick="selesai()">Selesai</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
